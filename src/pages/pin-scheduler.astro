@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const pageTitle = "OutfitEdits Pin Scheduler | Outfit Edits";
+const pageDescription = "OutfitEdits Pin Scheduler is a private, single-owner tool used only by the owner of Outfit Edits to schedule human-approved Pins to the owner's own Pinterest business accounts through the official Pinterest API and OAuth.";
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <Header currentPath="/pin-scheduler" />
+  <main class="min-h-screen overflow-x-hidden bg-[#F8F6F2] text-neutral-900">
+    <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6 md:py-20 lg:px-8">
+      <div class="border-t border-neutral-200 pt-8 md:pt-12">
+        <p class="mb-4 text-[10px] font-bold uppercase tracking-[0.35em] text-[#bba15c]">Outfit Edits Tools</p>
+        <h1 class="max-w-3xl font-serif text-4xl font-light leading-[1.05] text-neutral-950 sm:text-5xl md:text-6xl">OutfitEdits Pin Scheduler</h1>
+
+        <div class="prose prose-neutral max-w-none mt-10 text-neutral-600 prose-headings:font-serif prose-headings:font-light prose-headings:text-neutral-950 prose-headings:tracking-tight prose-a:text-[#bba15c] prose-a:underline prose-a:underline-offset-4">
+          <p>
+            OutfitEdits Pin Scheduler is a private tool built and used only by the owner of
+            Outfit Edits to schedule Pins to the owner's own Pinterest business accounts.
+          </p>
+          <p>
+            Each Pin is prepared from articles on this website, reviewed and approved by a
+            person, and then published through Pinterest's official API and OAuth
+            authorization at a slow, planned pace.
+          </p>
+          <p>
+            This tool is not a public service. It is not offered to other users, it does not
+            collect Pinterest passwords or session cookies, and it does not access anyone
+            else's Pinterest account or data.
+          </p>
+          <p>
+            Privacy Policy: <a href="/privacy-policy/">https://outfitedits.com/privacy-policy/</a><br />
+            Contact: <a href="mailto:uzairhussain2002@gmail.com">uzairhussain2002@gmail.com</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
