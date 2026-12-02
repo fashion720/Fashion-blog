@@ -1,0 +1,79 @@
+---
+export const prerender = true;
+
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { products, type ShopProduct } from '../../data/shop-products';
+
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props as { product: ShopProduct };
+const pageTitle = `${product.name} | Outfit Edits Shop`;
+const pageDescription = product.tagline;
+const isFree = product.price === 0;
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <Header currentPath="/shop" />
+  <main class="min-h-screen overflow-x-hidden bg-[#F8F6F2] text-neutral-900">
+    <section class="mx-auto max-w-3xl px-4 pt-12 sm:px-6 md:pt-20">
+      <p class="mb-4 text-[10px] font-bold uppercase tracking-[0.35em] text-[#bba15c]">The Outfit Edits Shop</p>
+      <h1 class="font-serif text-4xl font-light leading-[1.05] text-neutral-950 sm:text-5xl">{product.name}</h1>
+      <p class="mt-5 text-lg font-light leading-relaxed text-neutral-600">{product.tagline}</p>
+
+      <div class="mt-8 border-2 border-[#bba15c] bg-white p-6 md:p-8">
+        {isFree ? (
+          <>
+            <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-[#bba15c]">Free download</p>
+            <p class="mt-2 font-serif text-4xl font-light text-neutral-950">$0</p>
+            <p class="mt-3 text-sm font-light leading-relaxed text-neutral-600">No card, no catch — download it, print it, and plan your week.</p>
+            <a href={product.gumroad} target="_blank" rel="noopener" class="mt-5 inline-block bg-neutral-900 px-7 py-3 text-sm font-bold uppercase tracking-widest text-white no-underline transition-colors hover:bg-neutral-700">Download it free →</a>
+          </>
+        ) : (
+          <>
+            <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-[#bba15c]">Launch offer — 50% off</p>
+            <p class="mt-2 font-serif text-4xl font-light text-neutral-950">
+              <span class="mr-3 text-2xl text-neutral-400 line-through">${product.listPrice}</span>${product.price}
+            </p>
+            <p class="mt-3 text-sm font-light leading-relaxed text-neutral-600">This is our launch price. When the launch offer ends, the price goes back up to ${product.listPrice} — if you want it, get it now while it is half price.</p>
+            <a href={product.gumroad} target="_blank" rel="noopener" class="mt-5 inline-block bg-neutral-900 px-7 py-3 text-sm font-bold uppercase tracking-widest text-white no-underline transition-colors hover:bg-neutral-700">Get it now — 50% off →</a>
+            <p class="mt-3 text-xs font-light text-neutral-500">Instant download · Printable PDF · Yours to keep and reprint</p>
+          </>
+        )}
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-3xl px-4 pt-12 sm:px-6">
+      <h2 class="font-serif text-2xl font-light text-neutral-950 md:text-3xl">Sound familiar?</h2>
+      <p class="mt-4 text-base font-light leading-relaxed text-neutral-600">{product.problem}</p>
+    </section>
+
+    <section class="mx-auto max-w-3xl px-4 pt-10 sm:px-6">
+      <h2 class="font-serif text-2xl font-light text-neutral-950 md:text-3xl">What's inside</h2>
+      <ul class="mt-5 space-y-3">
+        {product.inside.map((item) => (
+          <li class="flex gap-3 border-b border-neutral-200 pb-3 text-base font-light leading-relaxed text-neutral-700">
+            <span class="mt-1 text-[#bba15c]">◆</span><span>{item}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6 text-base font-light leading-relaxed text-neutral-600"><strong class="font-semibold text-neutral-900">Who this is for:</strong> {product.forWho}</p>
+    </section>
+
+    <section class="mx-auto max-w-3xl px-4 py-14 sm:px-6 md:pb-20">
+      <div class="bg-neutral-900 p-6 text-center md:p-10">
+        <p class="font-serif text-2xl font-light text-white md:text-3xl">{isFree ? "Plan your next 7 days — free." : "Ready when you are."}</p>
+        <p class="mx-auto mt-3 max-w-md text-sm font-light leading-relaxed text-neutral-300">{isFree ? "Download the free planner and see what your wardrobe can already do." : `Launch offer: $${product.price} instead of $${product.listPrice}. The offer ends with the launch — after that, the price goes back up.`}</p>
+        <a href={product.gumroad} target="_blank" rel="noopener" class="mt-6 inline-block bg-[#bba15c] px-8 py-3 text-sm font-bold uppercase tracking-widest text-neutral-950 no-underline transition-colors hover:bg-white">{isFree ? "Download it free →" : "Get it now — 50% off →"}</a>
+      </div>
+      <p class="mt-8 text-center text-sm font-light text-neutral-500"><a href="/shop/" class="underline">← Back to the shop</a> · <a href="/posts/" class="underline">Read the latest outfit ideas</a></p>
+    </section>
+  </main>
+  <Footer />
+</Layout>

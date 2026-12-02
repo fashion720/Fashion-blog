@@ -1,0 +1,41 @@
+---
+export const prerender = true;
+
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { products } from '../data/shop-products';
+
+const pageTitle = 'The Shop | Outfit Edits — Planners & Workbooks for Your Wardrobe';
+const pageDescription = 'Printable outfit planners, capsule wardrobe workbooks and style guides from Outfit Edits. Launch offer: 50% off every planner.';
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <Header currentPath="/shop" />
+  <main class="min-h-screen overflow-x-hidden bg-[#F8F6F2] text-neutral-900">
+    <section class="mx-auto max-w-5xl px-4 pt-12 sm:px-6 md:pt-20">
+      <p class="mb-4 text-center text-[10px] font-bold uppercase tracking-[0.35em] text-[#bba15c]">The Outfit Edits Shop</p>
+      <h1 class="text-center font-serif text-4xl font-light leading-[1.05] text-neutral-950 sm:text-5xl md:text-6xl">Planners for a wardrobe<br />that works harder</h1>
+      <p class="mx-auto mt-6 max-w-2xl text-center text-base font-light leading-relaxed text-neutral-600 md:text-lg">Our readers plan outfits the way our articles style them: deliberately. These printable planners and workbooks turn a full, chaotic closet into outfits you actually wear. <strong class="font-semibold text-neutral-900">Launch offer: 50% off every paid planner</strong> — when the launch ends, prices go back up.</p>
+    </section>
+
+    <section class="mx-auto grid max-w-5xl gap-6 px-4 py-12 sm:px-6 md:grid-cols-2 md:pb-20">
+      {products.map((p) => (
+        <a href={`/shop/${p.slug}/`} class="group block border border-neutral-200 bg-white p-6 no-underline transition-colors hover:border-[#bba15c] md:p-8">
+          <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-[#bba15c]">{p.price === 0 ? "Free download" : "Launch offer — 50% off"}</p>
+          <h2 class="mt-3 font-serif text-2xl font-light leading-snug text-neutral-950 group-hover:underline md:text-[1.7rem]">{p.name}</h2>
+          <p class="mt-3 text-sm font-light leading-relaxed text-neutral-600">{p.tagline}</p>
+          <p class="mt-5 font-serif text-2xl font-light text-neutral-950">
+            {p.price === 0 ? "$0" : (<><span class="mr-2 text-lg text-neutral-400 line-through">${p.listPrice}</span>${p.price}</>)}
+            <span class="ml-3 align-middle text-xs font-bold uppercase tracking-widest text-[#bba15c]">See what's inside →</span>
+          </p>
+        </a>
+      ))}
+    </section>
+
+    <section class="mx-auto max-w-3xl px-4 pb-16 text-center sm:px-6 md:pb-24">
+      <p class="text-sm font-light leading-relaxed text-neutral-500">Every planner is an instant-download printable PDF. Buy once, print as often as you need. Not sure where to start? <a href="/shop/free-outfit-plan/" class="underline">Download the free 7-Day Outfit Plan</a> first.</p>
+    </section>
+  </main>
+  <Footer />
+</Layout>
