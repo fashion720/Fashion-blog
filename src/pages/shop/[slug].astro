@@ -46,6 +46,8 @@ const isFree = product.price === 0;
             <p class="mt-3 text-xs font-light text-neutral-500">Instant download · Printable PDF · Yours to keep and reprint</p>
           </>
         )}
+      <div class="mt-8 text-center">
+        <img src={`/images/shop/${product.slug}-cover.jpg`} alt={`${product.name} cover`} class="mx-auto w-full max-w-sm border border-neutral-200 bg-white p-2" loading="lazy" />
       </div>
     </section>
 
@@ -64,6 +66,24 @@ const isFree = product.price === 0;
         ))}
       </ul>
       <p class="mt-6 text-base font-light leading-relaxed text-neutral-600"><strong class="font-semibold text-neutral-900">Who this is for:</strong> {product.forWho}</p>
+    </section>
+
+    <section class="mx-auto max-w-3xl px-4 pt-12 sm:px-6">
+      <h2 class="font-serif text-2xl font-light text-neutral-950 md:text-3xl">Peek inside</h2>
+      <p class="mt-3 text-sm font-light leading-relaxed text-neutral-500">Two real pages from the {isFree ? "planner" : "book"} — exactly what you download:</p>
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        <img src={`/images/shop/${product.slug}-p1.jpg`} alt={`${product.name} sample page`} class="w-full border border-neutral-200 bg-white p-1.5" loading="lazy" />
+        <img src={`/images/shop/${product.slug}-p2.jpg`} alt={`${product.name} sample page`} class="w-full border border-neutral-200 bg-white p-1.5" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-3xl px-4 pt-12 sm:px-6">
+      <h2 class="font-serif text-2xl font-light text-neutral-950 md:text-3xl">How it works</h2>
+      <ol class="mt-5 space-y-3">
+        <li class="flex gap-3 text-base font-light leading-relaxed text-neutral-700"><span class="font-serif text-xl text-[#bba15c]">1</span><span><strong class="font-semibold text-neutral-900">Get it on Gumroad.</strong> Checkout takes a minute and the PDF is yours instantly — no waiting, no shipping.</span></li>
+        <li class="flex gap-3 text-base font-light leading-relaxed text-neutral-700"><span class="font-serif text-xl text-[#bba15c]">2</span><span><strong class="font-semibold text-neutral-900">Print it your way.</strong> At home or at a copy shop, on US Letter or A4 — both sizes are included.</span></li>
+        <li class="flex gap-3 text-base font-light leading-relaxed text-neutral-700"><span class="font-serif text-xl text-[#bba15c]">3</span><span><strong class="font-semibold text-neutral-900">Plan once, dress faster.</strong> Fill it in, pin it inside the closet door, and stop re-deciding the same outfits every morning.</span></li>
+      </ol>
     </section>
 
     <section class="mx-auto max-w-3xl px-4 py-14 sm:px-6 md:pb-20">
