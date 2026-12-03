@@ -168,4 +168,23 @@ export const products: ShopProduct[] = [
     ],
     forWho: "For sneaker lovers and shoe collectors alike \u2014 if your hallway has more shoes than outfits, this is your workbook.",
   },
+  {
+    slug: "style-after-50",
+    name: "Style After 50 \u2014 The Wardrobe & Outfit Workbook",
+    tagline: "A refresh, not a reinvention: three style words, a refreshed palette, six outfit formulas and a month of outfits planned.",
+    price: 10,
+    listPrice: 20,
+    gumroad: "https://getdigitalnest.gumroad.com/l/outfit-edits-style-after-50",
+    problem: "You already know what you like \u2014 the hard part is wearing more of it. After 50, fit preferences shift, colours change with hair and skin, and the shape of your days is different from the life some pieces were bought for. Without a written system, the wardrobe quietly fills with pieces kept for a life you no longer live, while the favourites get worn to death.",
+    inside: [
+      "Your three style words \u2014 a 24-word bank to choose from, and what each word rules in and rules out",
+      "Fit after 50, the guide \u2014 waist comfort, sleeve lengths, necklines, rises, and the four-movement all-day test",
+      "Colour after 50 \u2014 how a palette refreshes as hair and skin change, silver and grey hair as an asset",
+      "A full closet audit \u2014 your whole wardrobe counted across 10 categories, owned vs actually worn",
+      "Six outfit formulas \u2014 Everyday Polished, Lunch Out, Family Gathering, Evening Event, Travel Day and Seasonal Switch",
+      "A fabric and quality guide, plus a 12-point quality check to run at the rail",
+      "A 30-day outfit calendar, an outfit log, and your whole system gathered on one page",
+    ],
+    forWho: "For women over 50 who want style as choice, not correction \u2014 no rules about what you should or shouldn\u2019t wear, no body criticism, no anti-ageing anything.",
+  },
 ];
