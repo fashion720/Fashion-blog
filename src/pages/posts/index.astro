@@ -41,16 +41,23 @@ const CATEGORY_ORDER = [
   'campus-style',
   'diy-and-upcycling',
   'accessories-and-footwear',
+  'hair',
+  'nails',
 ];
 
-const groups = CATEGORY_ORDER.map((slug) => ({
-  slug,
-  name: allCategories.find((c) => c.slug === slug)?.entry.name || slug.replace(/-/g, ' '),
-  posts: postsWithImages.filter((p) => p.entry.categories?.[0] === slug),
-})).filter((g) => g.posts.length > 0);
+const GROUP_CAP = 12;
+const groups = CATEGORY_ORDER.map((slug) => {
+  const all = postsWithImages.filter((p) => p.entry.categories?.[0] === slug);
+  return {
+    slug,
+    name: allCategories.find((c) => c.slug === slug)?.entry.name || slug.replace(/-/g, ' '),
+    total: all.length,
+    posts: all.slice(0, GROUP_CAP),
+  };
+}).filter((g) => g.total > 0);
 
-const groupedSlugs = new Set(groups.flatMap((g) => g.posts.map((p) => p.slug)));
-const otherPosts = postsWithImages.filter((p) => !groupedSlugs.has(p.slug));
+const groupedSlugs = new Set(postsWithImages.filter((p) => CATEGORY_ORDER.includes(p.entry.categories?.[0])).map((p) => p.slug));
+const otherPosts = postsWithImages.filter((p) => !groupedSlugs.has(p.slug)).slice(0, GROUP_CAP);
 ---
 <Layout title="All Outfit Ideas & Style Guides — Outfit Edits" description="Browse every Outfit Edits outfit idea and style guide, organized by women's fashion, men's fashion, trends, denim, campus style, DIY upcycling, and accessories.">
   <Header currentPath="/posts" />
@@ -77,7 +84,7 @@ const otherPosts = postsWithImages.filter((p) => !groupedSlugs.has(p.slug));
             <div class="flex items-baseline justify-between mb-6 border-b border-neutral-200 pb-3">
               <h2 class="text-2xl font-bold">{g.name}</h2>
               <a href={`/category/${g.slug}/`} class="text-xs uppercase tracking-wider text-neutral-600 hover:text-neutral-950 no-underline">
-                View all {g.name} →
+                View all {g.total} {g.name} →
               </a>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
