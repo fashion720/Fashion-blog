@@ -42,6 +42,15 @@ const enrichedPosts = await Promise.all(posts.map(async (post: any) => ({
 const featured = enrichedPosts[0];
 const stories = enrichedPosts.slice(1);
 const baseUrl = `/category/${category.slug}`;
+// The category description is a long intro rendered on the page; the meta
+// description gets a 155-char excerpt so search results are not truncated
+// mid-thought at 1,200 characters.
+const metaDescription = (() => {
+  const full = category.entry.description || `Explore contemporary styles inside ${category.entry.name}`;
+  if (full.length <= 160) return full;
+  const cut = full.slice(0, 155);
+  return cut.slice(0, cut.lastIndexOf(' ')) + '…';
+})();
 const breadcrumb = [
   { label: 'Home', href: '/' },
   { label: 'Categories', href: '/categories/' },
@@ -52,7 +61,8 @@ const breadcrumb = [
 
 <Layout
   title={`${category.entry.name} — Outfit Edits`}
-  description={category.entry.description || `Explore contemporary styles inside ${category.entry.name}`}
+  description={metaDescription}
+  breadcrumbs={breadcrumb.map((b) => ({ name: b.label, url: b.href }))}
 >
   <Header currentPath={baseUrl} />
 

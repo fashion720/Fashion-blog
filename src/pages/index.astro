@@ -162,6 +162,7 @@ const faqSchema = {
 
 <Layout
   title={`${settings.siteName} — Style That Fits Your Life`}
+  description="Practical outfit ideas, capsule wardrobes, DIY upcycles and seasonal styling guides for real life — honest, wearable looks from Outfit Edits."
   modifiedTime={flagship?.entry.updatedDate || new Date().toISOString()}
 >
   <Header currentPath="/" />
@@ -345,9 +346,9 @@ const faqSchema = {
                         {categoryLabel(post.entry.categories[0])}
                       </span>
                     )}
-                    <h4 class="text-sm md:text-base font-serif font-light text-neutral-950 leading-snug line-clamp-2 group-hover:text-neutral-700 transition-colors">
+                    <h3 class="text-sm md:text-base font-serif font-light text-neutral-950 leading-snug line-clamp-2 group-hover:text-neutral-700 transition-colors">
                       {post.entry.title}
-                    </h4>
+                    </h3>
                     <time datetime={post.entry.publishedDate} class="block text-[10px] uppercase tracking-[0.15em] text-neutral-400 pt-0.5">
                       {formatDate(post.entry.publishedDate)}
                     </time>
@@ -497,9 +498,9 @@ const faqSchema = {
                     onerror="this.onerror=null; this.src='/images/placeholder.jpg';"
                   />
                 </div>
-                <h4 class="text-xs font-serif font-light text-neutral-950 leading-snug line-clamp-2 pt-3 group-hover:text-neutral-700 transition-colors">
+                <h3 class="text-xs font-serif font-light text-neutral-950 leading-snug line-clamp-2 pt-3 group-hover:text-neutral-700 transition-colors">
                   {post.entry.title}
-                </h4>
+                </h3>
               </a>
             ))}
           </div>

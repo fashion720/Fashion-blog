@@ -2,6 +2,7 @@ export interface ShopProduct {
   slug: string;
   name: string;
   tagline: string;
+  metaDescription?: string;
   price: number;
   listPrice: number;
   gumroad: string;
@@ -15,6 +16,7 @@ export const products: ShopProduct[] = [
     slug: "outfit-planner",
     name: "What-to-Wear Outfit Planner",
     tagline: "A whole year of \u201cwhat to wear\u201d \u2014 decided in advance, from clothes you already own.",
+    metaDescription: "What-to-Wear Outfit Planner — a printable year of outfit decisions made in advance, from clothes you already own. Launch offer: 50% off.",
     price: 12,
     listPrice: 24,
     gumroad: "https://getdigitalnest.gumroad.com/l/outfit-edits-outfit-planner",
@@ -32,6 +34,7 @@ export const products: ShopProduct[] = [
     slug: "capsule-workbook",
     name: "Capsule Wardrobe Workbook",
     tagline: "Fewer pieces, better outfits: build a capsule wardrobe that actually mixes and matches.",
+    metaDescription: "Capsule Wardrobe Workbook — fewer pieces, better outfits. Build a capsule that mixes and matches with 14 wearable outfit formulas. 50% off at launch.",
     price: 9,
     listPrice: 18,
     gumroad: "https://getdigitalnest.gumroad.com/l/outfit-edits-capsule-workbook",
@@ -49,6 +52,7 @@ export const products: ShopProduct[] = [
     slug: "style-workbook",
     name: "Personal Style Workbook",
     tagline: "Find the style that is actually yours \u2014 and stop copying outfits that never feel right.",
+    metaDescription: "Personal Style Workbook — find the style that is actually yours and stop copying outfits that never feel right. Printable guide, 50% off at launch.",
     price: 10,
     listPrice: 20,
     gumroad: "https://getdigitalnest.gumroad.com/l/outfit-edits-style-workbook",
@@ -66,6 +70,7 @@ export const products: ShopProduct[] = [
     slug: "travel-planner",
     name: "Travel Outfit Packing Planner",
     tagline: "Pack light, dress well: a planned outfit for every day of the trip, from one small capsule.",
+    metaDescription: "Travel Outfit Packing Planner — pack light and dress well with a planned outfit for every day of the trip, from one small capsule. 50% off at launch.",
     price: 8,
     listPrice: 16,
     gumroad: "https://getdigitalnest.gumroad.com/l/outfit-edits-travel-planner",
@@ -83,6 +88,7 @@ export const products: ShopProduct[] = [
     slug: "wedding-planner",
     name: "The Wedding Guest Outfit Planner",
     tagline: "Every invitation, sorted \u2014 the right outfit, on budget, with nothing bought twice.",
+    metaDescription: "The Wedding Guest Outfit Planner — every invitation sorted: the right outfit, on budget, with nothing bought twice. Printable, 50% off at launch.",
     price: 8,
     listPrice: 16,
     gumroad: "https://getdigitalnest.gumroad.com/l/outfit-edits-wedding-planner",
@@ -101,6 +107,7 @@ export const products: ShopProduct[] = [
     slug: "free-outfit-plan",
     name: "The 7-Day Outfit Plan & Wardrobe Planner",
     tagline: "Our free starter planner: one page for your wardrobe, seven days of outfits from pieces you own.",
+    metaDescription: "Free starter planner from Outfit Edits: one page for your wardrobe and seven days of outfits built from pieces you already own. Instant download.",
     price: 0,
     listPrice: 0,
     gumroad: "https://getdigitalnest.gumroad.com/l/outfit-edits-free-outfit-plan",
@@ -135,6 +142,7 @@ export const products: ShopProduct[] = [
     slug: "winter-planner",
     name: "The Winter Outfit & Layering Planner",
     tagline: "Dress warmly, beautifully, all winter \u2014 without the daily mirror debate.",
+    metaDescription: "The Winter Outfit & Layering Planner — dress warmly and beautifully all winter with a 3-layer system and 30-day calendar. 50% off at launch.",
     price: 9,
     listPrice: 18,
     gumroad: "https://getdigitalnest.gumroad.com/l/outfit-edits-winter-planner",
@@ -154,6 +162,7 @@ export const products: ShopProduct[] = [
     slug: "shoe-styling-workbook",
     name: "The Sneaker & Shoe Styling Workbook",
     tagline: "Six formulas, pairing charts and planners for shoes that go with everything.",
+    metaDescription: "The Sneaker & Shoe Styling Workbook — six outfit formulas, colour pairing charts and rotation planners for shoes that go with everything. 50% off.",
     price: 8,
     listPrice: 16,
     gumroad: "https://getdigitalnest.gumroad.com/l/outfit-edits-shoe-styling",

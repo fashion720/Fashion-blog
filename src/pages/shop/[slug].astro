@@ -14,8 +14,8 @@ export function getStaticPaths() {
 }
 
 const { product } = Astro.props as { product: ShopProduct };
-const pageTitle = `${product.name} | Outfit Edits Shop`;
-const pageDescription = product.tagline;
+const pageTitle = `${product.name} | Outfit Edits`;
+const pageDescription = product.metaDescription ?? product.tagline;
 const isFree = product.price === 0;
 ---
 

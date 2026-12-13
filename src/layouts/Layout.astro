@@ -14,6 +14,7 @@ interface Props {
   tags?: string[];
   showBackToTop?: boolean;
   noindex?: boolean;
+  breadcrumbs?: { name: string; url: string }[];
 }
 
 const {
@@ -27,6 +28,7 @@ const {
   tags = [],
   showBackToTop = true,
   noindex = false,
+  breadcrumbs,
 } = Astro.props;
 
 const settings = await getSiteSettings();
@@ -110,6 +112,38 @@ const schemaData = article
           sameAs: ['https://www.pinterest.com/outfiteditssocial'],
         },
       };
+
+// BreadcrumbList for non-article pages (posts emit their own). Pages may
+// pass explicit breadcrumbs; otherwise derive from the URL path.
+const crumbItems =
+  breadcrumbs ??
+  (article || normalizedPath === '/'
+    ? null
+    : [
+        { name: 'Home', url: '/' },
+        ...normalizedPath
+          .split('/')
+          .filter(Boolean)
+          .map((seg, i, arr) => ({
+            name:
+              i === arr.length - 1
+                ? title.replace(/\s*[|—-]\s*Outfit Edits.*$/, '')
+                : seg.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
+            url: '/' + arr.slice(0, i + 1).join('/') + '/',
+          })),
+      ]);
+const breadcrumbSchema = crumbItems
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbItems.map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.name,
+        item: new URL(c.url, Astro.site).toString(),
+      })),
+    }
+  : null;
 
 // The publisher as a standalone entity with a stable @id, emitted on every
 // page alongside the page schema above (audit fix, 2026-11-27).
@@ -220,6 +254,9 @@ const organizationSchema = {
     <!-- Schema.org structured data -->
     <script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
     <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+    {breadcrumbSchema && (
+      <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+    )}
 
     
     <!-- Google Analytics 4 -->
